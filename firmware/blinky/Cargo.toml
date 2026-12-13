@@ -1,6 +1,21 @@
 [package]
 name = "blinky"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+# Low-level access to the ARM Cortex-M processor core (delays, core timers).
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+# Startup code: sets up memory and then calls our main function.
+cortex-m-rt = "0.7"
+# What to do if the program hits an unrecoverable error: stop and wait.
+panic-halt = "1.0"
+# Hardware Abstraction Layer for the STM32H7 family.
+# The feature picks the exact chip on the NUCLEO-H753ZI board.
+stm32h7xx-hal = { version = "0.16", features = ["stm32h753v", "rt"] }
+
+[profile.release]
+# Keep debug information so the debugger can show source lines.
+debug = true
+# Optimise for small and fast code.
+opt-level = "s"

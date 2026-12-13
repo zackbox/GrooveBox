@@ -1,0 +1,9 @@
+[build]
+# Build for the ARM Cortex-M7 processor with hardware floating point.
+target = "thumbv7em-none-eabihf"
+
+[target.thumbv7em-none-eabihf]
+# "cargo run" will flash the board with probe-rs and then run the program.
+runner = "probe-rs run --chip STM32H753ZITx"
+# Tell the linker to use the memory layout script from cortex-m-rt.
+rustflags = ["-C", "link-arg=-Tlink.x"]

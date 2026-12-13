@@ -1,0 +1,11 @@
+{
+    // The Rust project is not at the workspace root, so tell rust-analyzer where it is.
+    "rust-analyzer.linkedProjects": [
+        "firmware/blinky/Cargo.toml"
+    ],
+    // Check the code for the microcontroller, not for Windows.
+    // Without this, rust-analyzer reports false errors in no_std code.
+    "rust-analyzer.cargo.target": "thumbv7em-none-eabihf",
+    // Skip the test harness, which does not exist on bare-metal targets.
+    "rust-analyzer.check.allTargets": false
+}
